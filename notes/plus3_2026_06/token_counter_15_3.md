@@ -1,0 +1,3 @@
+﻿# token counter
+
+Notes for 2026-06-15T12:02:10+05:00.
