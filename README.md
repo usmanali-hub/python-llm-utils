@@ -27,12 +27,23 @@ print(req.to_payload())
 print("approx tokens:", estimate_messages_tokens(req.messages))
 ```
 
+### Client example
+
+```python
+from llm_utils import ChatRequest, FakeClient
+
+client = FakeClient(["Dataclasses reduce boilerplate."])
+resp = client.chat(ChatRequest(model="demo").add("user", "Why dataclasses?"))
+print(resp.text, client.usage.total_tokens)
+```
+
 ## What's inside
 
 | Module | Purpose |
 |---|---|
 | `messages.py` | Frozen `Message` and validated `ChatRequest` dataclasses |
 | `prompts.py` | `{{variable}}` templates that fail loudly on missing or unused variables |
+| `client.py` | Abstract `LLMClient` (inheritance), `UsageTracker` (composition), `FakeClient` for tests |
 | `tokens.py` | Dependency-free token estimate (about 4 characters per token, a heuristic) |
 
 ## Roadmap
@@ -42,7 +53,7 @@ print("approx tokens:", estimate_messages_tokens(req.messages))
 - [x] Prompt templating with validation
 - [x] Token estimation (cost estimation next)
 - [ ] Retry and rate-limit helpers
-- [ ] Provider-agnostic client wrapper
+- [x] Client base class, usage tracking, fake client (real providers next)
 
 ## License
 
