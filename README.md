@@ -1,10 +1,12 @@
 # llm-utils
 
+![CI](https://github.com/usmanali-hub/python-llm-utils/actions/workflows/ci.yml/badge.svg)
+
 Small, typed, tested Python utilities for building LLM applications.
 
 ## Status
 
-Work in progress.
+Version 0.1.0. Typed, tested, and checked in CI.
 
 ## Setup
 
@@ -12,7 +14,7 @@ Work in progress.
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-pytest
+ruff check . && mypy && pytest
 ```
 
 ## Quick example
