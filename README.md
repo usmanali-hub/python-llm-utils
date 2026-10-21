@@ -20,7 +20,9 @@ pytest
 ```python
 from llm_utils import ChatRequest, render, estimate_messages_tokens
 
-system = render("You are a {{role}}. Answer in {{style}} style.", {"role": "tutor", "style": "concise"})
+system = render(
+    "You are a {{role}}. Answer in {{style}} style.", {"role": "tutor", "style": "concise"}
+)
 req = ChatRequest(model="your-model").add("system", system).add("user", "Explain dataclasses.")
 
 print(req.to_payload())

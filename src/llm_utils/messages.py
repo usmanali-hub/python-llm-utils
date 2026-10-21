@@ -41,7 +41,7 @@ class ChatRequest:
         if self.max_tokens <= 0:
             raise ValueError("max_tokens must be positive")
 
-    def add(self, role: Role, content: str) -> "ChatRequest":
+    def add(self, role: Role, content: str) -> ChatRequest:
         """Append a message and return self so calls can be chained."""
         self.messages.append(Message(role, content))
         return self

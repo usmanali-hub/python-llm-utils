@@ -4,7 +4,8 @@ from llm_utils import render, template_variables
 
 
 def test_render_fills_variables():
-    assert render("Hello {{ name }}, topic: {{topic}}", {"name": "Usman", "topic": "RAG"}) == "Hello Usman, topic: RAG"
+    out = render("Hello {{ name }}, topic: {{topic}}", {"name": "Usman", "topic": "RAG"})
+    assert out == "Hello Usman, topic: RAG"
 
 
 def test_missing_variable_raises():

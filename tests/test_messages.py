@@ -1,3 +1,5 @@
+from dataclasses import FrozenInstanceError
+
 import pytest
 
 from llm_utils import ChatRequest, Message
@@ -14,7 +16,7 @@ def test_message_rejects_bad_role():
 
 def test_message_is_immutable():
     m = Message("user", "hi")
-    with pytest.raises(Exception):
+    with pytest.raises(FrozenInstanceError):
         m.content = "changed"  # type: ignore[misc]
 
 
